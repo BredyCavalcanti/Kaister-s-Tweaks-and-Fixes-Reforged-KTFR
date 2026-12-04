@@ -26,7 +26,7 @@ KTFR is a compatibility and fixes mod, not a content mod. Most entries are narro
 | Spore:SRP! | 1.21.1 NeoForge | Fix data-driven enchantment lookup and early config reads |
 | Spore | 1.21.1 NeoForge | Delay menu-music initialization until its sound event is registered |
 | Spore:SRP! + Torchmaster | 1.21.1 NeoForge | Make Spore natural spawn checks respect Torchmaster blocking lights |
-| Torchmaster | 1.21.1 NeoForge | Connect vanilla fences and walls to the Feral Flare Lantern |
+| Torchmaster | 1.20.1 Forge; 1.21.1 NeoForge | Connect vanilla fences and walls to the Feral Flare Lantern |
 | Wings | 1.21.1 NeoForge | Fix brewing input checks and wing-layer rendering |
 | Wings + Enigmatic Delicacy | 1.21.1 NeoForge | Let the Gluttony Charm bypass Wings' food requirements |
 | Wings + Epic Fight | 1.21.1 NeoForge | Use Epic Fight's flight motions and render Wings' layer with its player model |
@@ -222,7 +222,7 @@ It reuses Torchmaster's configured entity filters and light radii. It does not i
 
 ## Torchmaster — Feral Flare Lantern connections
 
-**Supported loader:** NeoForge 1.21.1.
+**Supported loaders:** Forge 1.20.1 and NeoForge 1.21.1.
 
 Vanilla fences and walls do not normally recognize Torchmaster's directional Feral Flare Lantern as a valid connection.
 
@@ -233,6 +233,8 @@ KTFR extends the vanilla fence and wall neighbor-shape updates. A connection is 
 - Its `FACING` direction points back toward the wall or fence.
 
 Existing vanilla connection behavior for all other neighboring blocks remains unchanged.
+
+On Forge 1.20.1, KTFR now includes the same directional connection check in the Forge payload. The block registry lookup remains optional, and the mixins activate only when Torchmaster is installed. The Forge port has compiled but still requires an in-game check.
 
 ---
 
