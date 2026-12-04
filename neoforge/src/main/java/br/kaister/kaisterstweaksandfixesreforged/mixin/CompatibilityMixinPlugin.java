@@ -23,8 +23,8 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
     public void onLoad(String mixinPackage) {
         // FTBQLang 1.0.1 still targets BaseScreen#draw. On newer FTB Library
         // versions that drawing call lives in drawModalPanels instead.
-        // Mark only FTBQLang's config optional so Mixin can skip that one
-        // failing injection while continuing to apply its other mixins.
+        // The registered IMixinErrorHandler skips only the obsolete
+        // BaseScreen mixin; the rest of FTBQLang remains enabled.
         if (NEOFORGE && isModLoaded("ftbqlang") && isModLoaded("ftblibrary")
                 && FtbqLangCompat.hasNewModalApi() && FtbqLangCompat.hasLegacyBackdropTarget()) {
             if (!FtbqLangCompat.prepareReplacement()) {
