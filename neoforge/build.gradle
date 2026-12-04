@@ -28,6 +28,9 @@ dependencies {
     // Compile against the exact Epic Fight API used by the Avalon compatibility bridge.
     // The dependency is compile-only and is never bundled into KTFR.
     compileOnly 'maven.modrinth:vu3NZ5Ma:8HHhJt6i'
+    // Compile against the current Relics API for the NeoForge-only legacy bridge.
+    // Compile-only: Relics remains an optional runtime dependency and is never bundled.
+    compileOnly 'maven.modrinth:OCJRPujW:T5GaOUso'
 }
 
 // Gradle derives dependency variant compatibility from the consumer configuration.
