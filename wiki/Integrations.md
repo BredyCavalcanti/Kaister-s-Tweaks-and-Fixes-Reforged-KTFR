@@ -12,8 +12,8 @@ KTFR is a compatibility and fixes mod, not a content mod. Most entries are narro
 |---|---|---|
 | Simply Bows + Infinity | 1.20.1 Forge; 1.21.1 NeoForge | Infinite ammunition and arrow pickup behavior |
 | Simply Bows + Endless Quiver | 1.20.1 Forge; 1.21.1 NeoForge | Recognize Endless Quiver as infinite ammunition |
-| Simply Bows + Relics quivers | 1.21.1 NeoForge | Read arrows stored in Relics quivers |
-| Simply Bows + Supplementaries quiver | 1.21.1 NeoForge | Read and consume the selected arrow in the actual quiver |
+| Simply Bows + Relics quivers | 1.20.1 Forge; 1.21.1 NeoForge | Use Relics' native projectile lookup integration (no KTFR mixin required) |
+| Simply Bows + Supplementaries quiver | 1.20.1 Forge; 1.21.1 NeoForge | Read and consume the selected arrow in the actual quiver, with legacy Forge API fallback |
 | Simply Bows — Homing Arrows | 1.20.1 Forge; 1.21.1 NeoForge | Preserve potion effects on converted arrows |
 | Simply Bows — multi-projectile bows | 1.21.1 NeoForge | Apply Endless Quiver to custom ammunition checks |
 | Simple Storage Network | 1.20.1 Forge; 1.21.1 NeoForge | Correct shift-crafting with stacked ingredients and remainders |
