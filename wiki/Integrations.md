@@ -280,14 +280,13 @@ Wings is required for the patch. Enigmatic Delicacy is an optional companion mod
 
 When both mods are installed, KTFR connects Wings' flight state to Epic Fight's player animation system.
 
-- While the player is actively flying with Wings in Epic Fight mode, KTFR selects Epic Fight's native `CREATIVE_FLY` motion while moving and `CREATIVE_IDLE` while hovering.
-- Epic Fight's action/inaction animations are not overridden, preserving attacks and other actions.
-- Wings' animated layer is attached to Epic Fight's original player model so the wing layer can render while Epic Fight's player renderer is active.
-- The Wings layer uses the rendering compatibility described in the [Wings section](#wings).
+- **Forge 1.20.1:** KTFR registers a dedicated `WING` living motion and a custom `biped/living/wing` animation, selected only while Wings flight is active and Epic Fight is not playing an action.
+- **NeoForge 1.21.1:** KTFR selects Epic Fight's native `CREATIVE_FLY` motion while moving and `CREATIVE_IDLE` while hovering. The inaction guard preserves attacks and other actions.
+- **Both loaders:** Wings' animated layer is attached to Epic Fight's original player model so it can render while Epic Fight's player renderer is active. The layer uses the rendering compatibility described in the [Wings section](#wings).
 
 The experimental forward-lean modifier was removed. KTFR does not add a custom aerodynamic pitch to Epic Fight's flight animation.
 
-**In-game test record:** wing rendering and Epic Fight attack animations have been confirmed on the tested 1.21.1 setup. The flight pose uses Epic Fight's existing creative-flight motion; no additional forward lean is included. The Forge animation asset is adapted from the MIT-licensed `efwingscompat` project; its license notice is bundled in `META-INF/licenses/EFWingsCompat-MIT.txt`.
+**In-game test record:** wing rendering and Epic Fight attack animations have been confirmed on the tested 1.21.1 setup. The Forge port is compile-verified but awaits in-game testing. No additional aerodynamic forward lean is applied. The Forge animation asset is adapted from the MIT-licensed `efwingscompat` project; its license notice is bundled in `META-INF/licenses/EFWingsCompat-MIT.txt`.
 
 ---
 

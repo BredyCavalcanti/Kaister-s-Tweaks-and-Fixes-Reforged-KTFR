@@ -136,11 +136,15 @@ The integration is optional and only loads when Torchmaster is installed.
 
 ### Wings + Epic Fight
 
-The optional integration connects Wings 2.1.6's live `Flight.isFlying()` state to Epic Fight 21.17.3.1's client hooks. While the player is flying in Epic Fight mode, KTFR selects its dedicated wing-flight living motion. Epic Fight's original player model is also used for that airborne state so Wings can run its own `LayerWings` renderer and flight animation. The layer is attached to Epic Fight's `Chest` joint while Epic Fight's model is active in other states.
+The optional integration connects Wings flight state to Epic Fight while keeping the loader-specific animation systems separate.
 
-The animation and compatibility hooks are registered only when both Wings and Epic Fight are installed. Neither mod becomes a hard dependency of KTFR.
+- **Forge 1.20.1:** KTFR registers a dedicated `WING` living motion and a custom `biped/living/wing` animation. It selects that motion while Wings reports active flight and Epic Fight is not playing an action.
+- **NeoForge 1.21.1:** KTFR uses Epic Fight's native `CREATIVE_FLY` motion while moving and `CREATIVE_IDLE` while hovering. The action/inaction guard prevents flight motion from replacing attacks.
+- **Both loaders:** Epic Fight's original player model is used so Wings can render its own `LayerWings` layer at the `Chest` joint.
 
-**Targets:** Wings 2.1.4 and Epic Fight 20.14.x on Minecraft 1.20.1 / Forge; Wings 2.1.6 and Epic Fight 21.17.3.1 on Minecraft 1.21.1 / NeoForge. The Forge port is implemented from the public Forge-side compatibility pattern and awaits an in-game check; NeoForge behavior is implemented but its current test record remains as listed above.
+The compatibility hooks activate only when both Wings and Epic Fight are installed. Neither mod becomes a hard dependency of KTFR.
+
+**Targets:** Wings 2.1.4 + Epic Fight 20.14.17 on Forge 1.20.1, and Wings 2.1.6 + Epic Fight 21.17.3.1 on NeoForge 1.21.1. The Forge port compiles but still needs an in-game check; NeoForge wing rendering and Epic Fight attack animations have been confirmed on the tested setup.
 
 ### Wings
 
