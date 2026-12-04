@@ -39,7 +39,7 @@ The project is built as one multiloader universal JAR. Forge and NeoForge implem
 | Spore:SRP! + Torchmaster | 1.21.1 NeoForge | Stops Spore-namespace natural spawn checks from bypassing Torchmaster's configured blocking-light entity filter and radius when Spore:SRP! approves the spawn position. | Implemented; in-game test pending |
 | Torchmaster | 1.20.1 Forge; 1.21.1 NeoForge | Makes vanilla fences and walls connect to the Feral Flare Lantern when its facing points toward the fence or wall. The Forge 1.20.1 port is implemented; in-game test pending on that loader. | Implemented; NeoForge behavior confirmed in-game |
 | Wings | 1.21.1 NeoForge | Prevents a brewing-stand input check from crashing when a tested item does not contain the `POTION_CONTENTS` data component. Items without potion contents are rejected as invalid inputs. Also renders avian wings with a no-cull render type so feather faces remain visible with Sodium-family renderers. | Implemented; in-game test pending |
-| Wings + Epic Fight | 1.21.1 NeoForge | Integrates Wings flight state with Epic Fight's player animation system, attaches the Wings layer to Epic Fight's original player model, and lets Wings render its own player layer while airborne. | Implemented; in-game test pending |
+| Wings + Epic Fight | 1.20.1 Forge; 1.21.1 NeoForge | Integrates Wings flight state with Epic Fight's player animation system, registers a dedicated wing-flight motion and animation on Forge, and attaches the Wings layer to Epic Fight's original player model. | Implemented; Forge in-game test pending |
 
 ## Integration details
 
@@ -139,7 +139,7 @@ The optional integration connects Wings 2.1.6's live `Flight.isFlying()` state t
 
 The animation and compatibility hooks are registered only when both Wings and Epic Fight are installed. Neither mod becomes a hard dependency of KTFR.
 
-**Target:** Wings 2.1.6 and Epic Fight 21.17.3.1 on Minecraft 1.21.1 / NeoForge. In-game verification is still pending.
+**Targets:** Wings 2.1.4 and Epic Fight 20.14.x on Minecraft 1.20.1 / Forge; Wings 2.1.6 and Epic Fight 21.17.3.1 on Minecraft 1.21.1 / NeoForge. The Forge port is implemented from the public Forge-side compatibility pattern and awaits an in-game check; NeoForge behavior is implemented but its current test record remains as listed above.
 
 ### Wings
 
