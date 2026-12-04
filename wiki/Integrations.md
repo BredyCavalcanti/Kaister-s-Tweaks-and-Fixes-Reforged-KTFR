@@ -20,7 +20,7 @@ KTFR is a compatibility and fixes mod, not a content mod. Most entries are narro
 | Curios | 1.20.1 Forge; 1.21.1 NeoForge | Guard invalid indices in dynamic equipment storage |
 | Legendary Tooltips + Relics | 1.21.1 NeoForge | Prevent a crash from an outdated Relics API reference |
 | GTBC SpellLib | 1.21.1 NeoForge | Prevent duplicate summon-health attribute modifiers |
-| Epic Fight + Avalon | 1.21.1 NeoForge | Bridge legacy Avalon events to Epic Fight's newer event API |
+| Epic Fight + Avalon | 1.20.1 Forge; 1.21.1 NeoForge | Use Avalon's native Forge event API on 1.20.1; bridge legacy event hooks on NeoForge 1.21.1 |
 | Nightfall + Epic Fight | 1.21.1 NeoForge | Give Yamato Dodge its own registered jump counter |
 | Weapons of Miracles + Epic Fight | 1.21.1 NeoForge | Safely register or skip an unavailable WOM sheath skill-data write |
 | Spore:SRP! | 1.21.1 NeoForge | Fix data-driven enchantment lookup and early config reads |
@@ -125,11 +125,11 @@ This makes that operation idempotent without changing unrelated attribute modifi
 
 ## Epic Fight + Avalon
 
-**Supported loader:** NeoForge 1.21.1.
+**Supported loaders:** Forge 1.20.1 and NeoForge 1.21.1.
 
-Avalon 21.12.6.2 expects older Epic Fight NeoForge event classes and registration hooks. Epic Fight 21.17 changed those APIs.
+On Forge 1.20.1, Avalon 20.12.6.5 uses Epic Fight's native `yesman.epicfight.api.client.forgeevent.PrepareModelEvent`; no KTFR bridge is needed for that loader. On NeoForge 1.21.1, Avalon 21.12.6.2 expects older Epic Fight event classes and registration hooks that Epic Fight 21.17 changed.
 
-KTFR provides compatibility bridges for the affected event paths:
+KTFR provides compatibility bridges for the affected NeoForge event paths:
 
 - Entity-patch registration events are forwarded to the legacy NeoForge mod-bus event expected by Avalon.
 - Patched item-renderer registration events are forwarded to Avalon's expected event.
@@ -287,7 +287,7 @@ When both mods are installed, KTFR connects Wings' flight state to Epic Fight's 
 
 The experimental forward-lean modifier was removed. KTFR does not add a custom aerodynamic pitch to Epic Fight's flight animation.
 
-**In-game test record:** wing rendering and Epic Fight attack animations have been confirmed on the tested 1.21.1 setup. The flight pose uses Epic Fight's existing creative-flight motion; no additional forward lean is included.
+**In-game test record:** wing rendering and Epic Fight attack animations have been confirmed on the tested 1.21.1 setup. The flight pose uses Epic Fight's existing creative-flight motion; no additional forward lean is included. The Forge animation asset is adapted from the MIT-licensed `efwingscompat` project; its license notice is bundled in `META-INF/licenses/EFWingsCompat-MIT.txt`.
 
 ---
 
