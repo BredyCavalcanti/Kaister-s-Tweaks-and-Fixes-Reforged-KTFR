@@ -37,7 +37,7 @@ The project is built as one multiloader universal JAR. Forge and NeoForge implem
 | Nightfall + Epic Fight — Yamato Dodge | 1.21.1 NeoForge | Provides Yamato Dodge with a dedicated registered integer jump counter, redirecting its access away from the problematic Epic Fight jump-count holder. | Implemented |
 | Spore:SRP! | 1.21.1 NeoForge | If `EnvironmentEffectsHandler.onClientTick` reads a config value before NeoForge has loaded it, returns that value's declared default for the early read instead of crashing. | Implemented; in-game test pending |
 | Spore:SRP! + Torchmaster | 1.21.1 NeoForge | Stops Spore-namespace natural spawn checks from bypassing Torchmaster's configured blocking-light entity filter and radius when Spore:SRP! approves the spawn position. | Implemented; in-game test pending |
-| Torchmaster | 1.21.1 NeoForge | Makes vanilla fences and walls connect to the Feral Flare Lantern when its facing points toward the fence or wall. | Implemented; in-game test pending |
+| Torchmaster | 1.20.1 Forge; 1.21.1 NeoForge | Makes vanilla fences and walls connect to the Feral Flare Lantern when its facing points toward the fence or wall. The Forge 1.20.1 port is implemented; in-game test pending on that loader. | Implemented; NeoForge behavior confirmed in-game |
 | Wings | 1.21.1 NeoForge | Prevents a brewing-stand input check from crashing when a tested item does not contain the `POTION_CONTENTS` data component. Items without potion contents are rejected as invalid inputs. Also renders avian wings with a no-cull render type so feather faces remain visible with Sodium-family renderers. | Implemented; in-game test pending |
 | Wings + Epic Fight | 1.21.1 NeoForge | Integrates Wings flight state with Epic Fight's player animation system, attaches the Wings layer to Epic Fight's original player model, and lets Wings render its own player layer while airborne. | Implemented; in-game test pending |
 
@@ -131,7 +131,7 @@ KTFR extends the connection checks in `FenceBlock` and `WallBlock`. A wall or fe
 
 The integration is optional and only loads when Torchmaster is installed.
 
-**Target:** Torchmaster 21.1.13 on Minecraft 1.21.1 / NeoForge. In-game verification is still pending.
+**Targets:** Torchmaster on Minecraft 1.20.1 / Forge and Torchmaster 21.1.13 on Minecraft 1.21.1 / NeoForge. The NeoForge behavior has been confirmed in-game; the Forge port still needs an in-game check.
 
 ### Wings + Epic Fight
 
