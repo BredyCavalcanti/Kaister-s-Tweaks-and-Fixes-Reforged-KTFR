@@ -1,5 +1,6 @@
 package br.kaister.kaisterstweaksandfixesreforged.mixin;
 
+import br.kaister.kaisterstweaksandfixesreforged.neoforge.compat.FtbqLangCompat;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfig;
 import org.spongepowered.asm.mixin.extensibility.IMixinErrorHandler;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -32,7 +33,8 @@ public final class FtbqLangMixinErrorHandler implements IMixinErrorHandler {
     }
 
     private static boolean isObsoleteBackdropMixin(IMixinConfig config, Throwable error, IMixinInfo mixin) {
-        if (config == null || mixin == null
+        if (!FtbqLangCompat.isReplacementEnabled()
+                || config == null || mixin == null
                 || !FTBQLANG_CONFIG.equals(config.getName())
                 || !FTBQLANG_MIXIN.equals(mixin.getClassName())) {
             return false;
