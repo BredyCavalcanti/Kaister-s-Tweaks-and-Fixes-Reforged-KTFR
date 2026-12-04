@@ -17,7 +17,8 @@
     "wings.epicfight.PlayerPatchMixin"
   ],
   "client": [
-    "simplybows.HomingArrowEntityRendererMixin"
+    "simplybows.HomingArrowEntityRendererMixin",
+    "clienttweaks.ClientTweaksConfigMixin"
   ],
   "injectors": {
     "defaultRequire": 1

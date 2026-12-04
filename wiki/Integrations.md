@@ -30,7 +30,7 @@ KTFR is a compatibility and fixes mod, not a content mod. Most entries are narro
 | Wings | 1.21.1 NeoForge | Fix brewing input checks and wing-layer rendering |
 | Wings + Enigmatic Delicacy | 1.21.1 NeoForge | Let the Gluttony Charm bypass Wings' food requirements |
 | Wings + Epic Fight | 1.20.1 Forge; 1.21.1 NeoForge | Use Epic Fight flight motion/animation and render Wings' layer with its original player model |
-| Client Tweaks + Balm | 1.21.1 NeoForge | Guard Client Tweaks config access during early loading |
+| Client Tweaks + Balm | 1.20.1 Forge; 1.21.1 NeoForge | Guard Client Tweaks config access during early loading |
 
 ---
 
@@ -293,13 +293,13 @@ The experimental forward-lean modifier was removed. KTFR does not add a custom a
 
 ## Client Tweaks + Balm
 
-**Supported loader:** NeoForge 1.21.1.
+**Supported loaders:** Forge 1.20.1 and NeoForge 1.21.1.
 
-Client Tweaks can request its active config through Balm before the config has finished loading. In the affected Balm version, this can cause a null-config access during early initialization.
+Client Tweaks can request its active config through Balm before the config has finished loading. In the affected versions, this can cause a null-config access during early initialization.
 
-KTFR guards Client Tweaks' `getActive` config lookup. When the active config is not yet available, it creates and returns Client Tweaks' config data with its declared defaults. Once Balm has an active config, that active config is returned normally.
+KTFR guards Client Tweaks' `getActive` lookup on both loaders. On Forge, it checks Balm's active-config registry and returns a fresh config-data object with declared defaults if the active config has not loaded yet. On NeoForge, it handles Balm's early `LoadedConfig.getRaw` null-config path. Once Balm has an active config, the normal saved settings are used.
 
-Both Client Tweaks and Balm must be installed for this patch to apply.
+Both Client Tweaks and Balm must be installed for either patch to apply.
 
 ---
 
