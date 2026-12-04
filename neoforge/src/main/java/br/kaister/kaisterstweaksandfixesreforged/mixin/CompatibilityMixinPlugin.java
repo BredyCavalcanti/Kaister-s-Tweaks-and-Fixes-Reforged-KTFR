@@ -2,7 +2,6 @@ package br.kaister.kaisterstweaksandfixesreforged.mixin;
 
 import br.kaister.kaisterstweaksandfixesreforged.neoforge.compat.FtbqLangCompat;
 import org.objectweb.asm.tree.ClassNode;
-import org.spongepowered.asm.mixin.Mixins;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
@@ -22,15 +21,18 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void onLoad(String mixinPackage) {
-        // FTBQLang 1.0.1 targets BaseScreen#draw, but FTB Library 2101.1.40
-        // moved modal panel drawing into BaseScreen#drawModalPanels. Register
-        // a narrowly-scoped handler so only that known stale injection is
-        // downgraded; KTFR supplies the equivalent injection below.
+        // FTBQLang 1.0.1 still targets BaseScreen#draw. On newer FTB Library
+        // versions that drawing call lives in drawModalPanels instead.
+        // Mark only FTBQLang's config optional so Mixin can skip that one
+        // failing injection while continuing to apply its other mixins.
         if (NEOFORGE && isModLoaded("ftbqlang") && isModLoaded("ftblibrary")
-                && FtbqLangCompat.hasNewModalApi()) {
-            Mixins.registerErrorHandlerClass(
-                    "br.kaister.kaisterstweaksandfixesreforged.mixin.FtbqLangMixinErrorHandler"
-            );
+                && FtbqLangCompat.hasNewModalApi() && FtbqLangCompat.hasLegacyBackdropTarget()) {
+            if (!FtbqLangCompat.prepareReplacement()) {
+                System.getLogger("KTFR").log(
+                        System.Logger.Level.WARNING,
+                        "Could not safely enable the FTBQLang compatibility patch; leaving its mixin configuration untouched."
+                );
+            }
         }
     }
 
@@ -50,7 +52,7 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
 
         if (mixinClassName.contains(".ftbqlang.")) {
             return isModLoaded("ftbqlang") && isModLoaded("ftblibrary")
-                    && FtbqLangCompat.hasNewModalApi();
+                    && FtbqLangCompat.isReplacementEnabled();
         }
 
         if (mixinClassName.contains(".sporesrp.")) {
