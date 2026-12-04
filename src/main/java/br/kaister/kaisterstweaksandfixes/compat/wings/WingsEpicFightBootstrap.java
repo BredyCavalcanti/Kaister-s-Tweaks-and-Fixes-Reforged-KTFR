@@ -3,6 +3,8 @@ package br.kaister.kaisterstweaksandfixesreforged.compat.wings;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.ModList;
 import yesman.epicfight.api.animation.LivingMotion;
 
@@ -24,9 +26,11 @@ public final class WingsEpicFightBootstrap {
                 WingsLivingMotions.class
         );
         modBus.addListener(WingsEpicFightAnimations::register);
-        MinecraftForge.EVENT_BUS.addListener(
-                EventPriority.HIGH,
-                WingsEpicFightMotionHandler::onUpdatePlayerMotion
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
+                MinecraftForge.EVENT_BUS.addListener(
+                        EventPriority.HIGH,
+                        WingsEpicFightMotionHandler::onUpdatePlayerMotion
+                )
         );
     }
 }
