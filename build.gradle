@@ -44,6 +44,11 @@ repositories {
         url = 'https://maven.minecraftforge.net/'
     }
     maven {
+        name = 'CurseMaven'
+        url = 'https://cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
+    maven {
         name = 'Sponge'
         url = 'https://repo.spongepowered.org/repository/maven-public/'
         content {
@@ -56,8 +61,10 @@ repositories {
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.10'
-    // Compile-time only; Simple Storage Network is not bundled.
+    // Compile-time only; optional integrations are never bundled.
     compileOnly fg.deobf(files('libs/SimpleStorageNetwork-1.20.1-1.13.2.jar'))
+    // Epic Fight 20.14.16 API used by the Forge 1.20.1 Wings flight-motion bridge.
+    compileOnly fg.deobf('curse.maven:epic-fight-mod-405076:7919289')
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
