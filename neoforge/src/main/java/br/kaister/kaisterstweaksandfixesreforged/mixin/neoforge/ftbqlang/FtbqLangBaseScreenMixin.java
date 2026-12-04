@@ -2,6 +2,7 @@ package br.kaister.kaisterstweaksandfixesreforged.mixin.neoforge.ftbqlang;
 
 import br.kaister.kaisterstweaksandfixesreforged.neoforge.compat.FtbqLangCompat;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
@@ -9,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
  * Replaces FTBQLang's stale BaseScreen#draw injection on newer FTB Library.
  * FTB Library 2101.1.40 moved this Color4I.rgba call to drawModalPanels.
  */
+@Pseudo
 @Mixin(targets = "dev.ftb.mods.ftblibrary.ui.BaseScreen", remap = false)
 public abstract class FtbqLangBaseScreenMixin {
 
