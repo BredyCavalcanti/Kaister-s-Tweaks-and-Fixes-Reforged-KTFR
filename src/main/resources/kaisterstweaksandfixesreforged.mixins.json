@@ -13,7 +13,8 @@
     "storagenetwork.ContainerNetworkMixin",
     "curios.DynamicStackHandlerMixin",
     "torchmaster.FenceBlockFeralFlareLanternMixin",
-    "torchmaster.WallBlockFeralFlareLanternMixin"
+    "torchmaster.WallBlockFeralFlareLanternMixin",
+    "wings.epicfight.PlayerPatchMixin"
   ],
   "client": [
     "simplybows.HomingArrowEntityRendererMixin"
