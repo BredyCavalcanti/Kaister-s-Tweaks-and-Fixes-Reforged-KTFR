@@ -29,7 +29,7 @@ KTFR is a compatibility and fixes mod, not a content mod. Most entries are narro
 | Torchmaster | 1.20.1 Forge; 1.21.1 NeoForge | Connect vanilla fences and walls to the Feral Flare Lantern |
 | Wings | 1.21.1 NeoForge | Fix brewing input checks and wing-layer rendering |
 | Wings + Enigmatic Delicacy | 1.21.1 NeoForge | Let the Gluttony Charm bypass Wings' food requirements |
-| Wings + Epic Fight | 1.21.1 NeoForge | Use Epic Fight's flight motions and render Wings' layer with its player model |
+| Wings + Epic Fight | 1.20.1 Forge; 1.21.1 NeoForge | Use Epic Fight flight motion/animation and render Wings' layer with its original player model |
 | Client Tweaks + Balm | 1.21.1 NeoForge | Guard Client Tweaks config access during early loading |
 
 ---
@@ -276,7 +276,7 @@ Wings is required for the patch. Enigmatic Delicacy is an optional companion mod
 
 ## Wings + Epic Fight
 
-**Supported loader:** NeoForge 1.21.1.
+**Supported loaders:** Forge 1.20.1 and NeoForge 1.21.1.
 
 When both mods are installed, KTFR connects Wings' flight state to Epic Fight's player animation system.
 
