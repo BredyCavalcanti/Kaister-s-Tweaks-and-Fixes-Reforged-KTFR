@@ -7,8 +7,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /**
  * Suppresses only FTBQLang 1.0.1's obsolete BaseScreen backdrop injection
- * when the newer FTB Library API is present. Other mixin failures remain
- * subject to their original error policy.
+ * when the newer FTB Library API is present.
  */
 public final class FtbqLangMixinErrorHandler implements IMixinErrorHandler {
 
@@ -18,10 +17,7 @@ public final class FtbqLangMixinErrorHandler implements IMixinErrorHandler {
     @Override
     public ErrorAction onPrepareError(IMixinConfig config, Throwable error, IMixinInfo mixin, ErrorAction action) {
         if (isObsoleteBackdropMixin(config, error, mixin)) {
-            System.getLogger("KTFR").log(
-                    System.Logger.Level.WARNING,
-                    "Skipping FTBQLang's obsolete BaseScreen#draw backdrop mixin; KTFR supplies the drawModalPanels replacement."
-            );
+            logSkippedMixin();
             return ErrorAction.WARN;
         }
         return action;
@@ -29,6 +25,13 @@ public final class FtbqLangMixinErrorHandler implements IMixinErrorHandler {
 
     @Override
     public ErrorAction onApplyError(String targetClassName, Throwable error, IMixinInfo mixin, ErrorAction action) {
+        // Missing injection points are reported during APPLY, not PREPARE.
+        // The previous handler only covered PREPARE, so the fatal error was
+        // allowed to propagate and prevented the title screen from opening.
+        if (mixin != null && isObsoleteBackdropMixin(mixin.getConfig(), error, mixin)) {
+            logSkippedMixin();
+            return ErrorAction.WARN;
+        }
         return action;
     }
 
@@ -50,5 +53,12 @@ public final class FtbqLangMixinErrorHandler implements IMixinErrorHandler {
             }
         }
         return false;
+    }
+
+    private static void logSkippedMixin() {
+        System.getLogger("KTFR").log(
+                System.Logger.Level.WARNING,
+                "Skipping only FTBQLang's obsolete BaseScreen#draw backdrop mixin; KTFR supplies the drawModalPanels replacement."
+        );
     }
 }
