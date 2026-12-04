@@ -1,5 +1,6 @@
 package br.kaister.kaisterstweaksandfixesreforged.mixin.simplybows;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.ItemStack;
@@ -22,8 +23,7 @@ public abstract class HelperMethodsMixin {
             CallbackInfoReturnable<Map<ItemStack, Integer>> cir) {
         try {
             Class<?> quiverClass = Class.forName("net.mehvahdjukaar.supplementaries.common.items.QuiverItem");
-            Method findActiveQuiver = quiverClass.getMethod("findActiveQuiver", LivingEntityClass());
-            ItemStack quiver = (ItemStack) findActiveQuiver.invoke(null, player);
+            ItemStack quiver = findActiveQuiver(quiverClass, player);
             if (quiver == null || quiver.isEmpty()) return;
 
             Method getQuiverData = quiverClass.getMethod("getQuiverData", ItemStack.class);
@@ -38,12 +38,26 @@ public abstract class HelperMethodsMixin {
             }
         } catch (ClassNotFoundException ignored) {
             // Supplementaries is optional.
-        } catch (ReflectiveOperationException ignored) {
+        } catch (ReflectiveOperationException | LinkageError ignored) {
             // Leave Simply Bows behavior untouched if Supplementaries internals change.
         }
     }
 
-    private static Class<?> LivingEntityClass() throws ClassNotFoundException {
-        return Class.forName("net.minecraft.world.entity.LivingEntity");
+    /**
+     * Supplementaries 1.21 exposes findActiveQuiver on QuiverItem. Its older
+     * Forge API exposes getQuiver on the Forge platform implementation instead.
+     */
+    private static ItemStack findActiveQuiver(Class<?> quiverClass, LivingEntity entity)
+            throws ReflectiveOperationException {
+        try {
+            Method method = quiverClass.getMethod("findActiveQuiver", LivingEntity.class);
+            return (ItemStack) method.invoke(null, entity);
+        } catch (NoSuchMethodException ignored) {
+            Class<?> forgeImpl = Class.forName(
+                    "net.mehvahdjukaar.supplementaries.common.items.forge.QuiverItemImpl"
+            );
+            Method method = forgeImpl.getMethod("getQuiver", LivingEntity.class);
+            return (ItemStack) method.invoke(null, entity);
+        }
     }
 }
