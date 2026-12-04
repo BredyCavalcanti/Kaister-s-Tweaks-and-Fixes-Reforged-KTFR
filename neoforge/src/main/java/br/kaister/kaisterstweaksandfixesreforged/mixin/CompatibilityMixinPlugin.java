@@ -1,6 +1,8 @@
 package br.kaister.kaisterstweaksandfixesreforged.mixin;
 
+import br.kaister.kaisterstweaksandfixesreforged.neoforge.compat.FtbqLangCompat;
 import org.objectweb.asm.tree.ClassNode;
+import org.spongepowered.asm.mixin.Mixins;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
@@ -20,6 +22,16 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void onLoad(String mixinPackage) {
+        // FTBQLang 1.0.1 targets BaseScreen#draw, but FTB Library 2101.1.40
+        // moved modal panel drawing into BaseScreen#drawModalPanels. Register
+        // a narrowly-scoped handler so only that known stale injection is
+        // downgraded; KTFR supplies the equivalent injection below.
+        if (NEOFORGE && isModLoaded("ftbqlang") && isModLoaded("ftblibrary")
+                && FtbqLangCompat.hasNewModalApi()) {
+            Mixins.registerErrorHandlerClass(
+                    "br.kaister.kaisterstweaksandfixesreforged.mixin.FtbqLangMixinErrorHandler"
+            );
+        }
     }
 
     @Override
@@ -34,6 +46,11 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
         boolean neoforgeMixin = mixinClassName.contains(".neoforge.");
         if (NEOFORGE != neoforgeMixin) {
             return false;
+        }
+
+        if (mixinClassName.contains(".ftbqlang.")) {
+            return isModLoaded("ftbqlang") && isModLoaded("ftblibrary")
+                    && FtbqLangCompat.hasNewModalApi();
         }
 
         if (mixinClassName.contains(".sporesrp.")) {
