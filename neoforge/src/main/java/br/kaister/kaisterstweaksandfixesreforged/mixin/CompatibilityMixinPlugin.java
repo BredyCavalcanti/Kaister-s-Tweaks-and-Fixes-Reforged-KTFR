@@ -1,6 +1,8 @@
 package br.kaister.kaisterstweaksandfixesreforged.mixin;
 
+import br.kaister.kaisterstweaksandfixesreforged.neoforge.compat.FtbqLangCompat;
 import org.objectweb.asm.tree.ClassNode;
+import org.spongepowered.asm.mixin.Mixins;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
@@ -20,6 +22,23 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void onLoad(String mixinPackage) {
+        // FTBQLang 1.0.1 still targets BaseScreen#draw. On newer FTB Library
+        // versions that drawing call lives in drawModalPanels instead.
+        // The registered IMixinErrorHandler skips only the obsolete
+        // BaseScreen mixin; the rest of FTBQLang remains enabled.
+        if (NEOFORGE && isModLoaded("ftbqlang") && isModLoaded("ftblibrary")
+                && FtbqLangCompat.hasNewModalApi() && FtbqLangCompat.hasLegacyBackdropTarget()) {
+            if (FtbqLangCompat.prepareReplacement()) {
+                Mixins.registerErrorHandlerClass(
+                        "br.kaister.kaisterstweaksandfixesreforged.mixin.FtbqLangMixinErrorHandler"
+                );
+            } else {
+                System.getLogger("KTFR").log(
+                        System.Logger.Level.WARNING,
+                        "Could not safely enable the FTBQLang compatibility patch; leaving its mixin configuration untouched."
+                );
+            }
+        }
     }
 
     @Override
@@ -34,6 +53,11 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
         boolean neoforgeMixin = mixinClassName.contains(".neoforge.");
         if (NEOFORGE != neoforgeMixin) {
             return false;
+        }
+
+        if (mixinClassName.contains(".ftbqlang.")) {
+            return isModLoaded("ftbqlang") && isModLoaded("ftblibrary")
+                    && FtbqLangCompat.isReplacementEnabled();
         }
 
         if (mixinClassName.contains(".sporesrp.")) {
