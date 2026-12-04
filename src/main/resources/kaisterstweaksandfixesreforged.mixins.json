@@ -11,7 +11,9 @@
     "simplybows.HomingArrowEffectMixin",
     "simplybows.SimplyBowItemMixin",
     "storagenetwork.ContainerNetworkMixin",
-    "curios.DynamicStackHandlerMixin"
+    "curios.DynamicStackHandlerMixin",
+    "torchmaster.FenceBlockFeralFlareLanternMixin",
+    "torchmaster.WallBlockFeralFlareLanternMixin"
   ],
   "client": [
     "simplybows.HomingArrowEntityRendererMixin"
