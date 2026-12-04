@@ -2,6 +2,7 @@ package br.kaister.kaisterstweaksandfixesreforged.mixin;
 
 import br.kaister.kaisterstweaksandfixesreforged.neoforge.compat.FtbqLangCompat;
 import org.objectweb.asm.tree.ClassNode;
+import org.spongepowered.asm.mixin.Mixins;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
@@ -27,7 +28,11 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
         // BaseScreen mixin; the rest of FTBQLang remains enabled.
         if (NEOFORGE && isModLoaded("ftbqlang") && isModLoaded("ftblibrary")
                 && FtbqLangCompat.hasNewModalApi() && FtbqLangCompat.hasLegacyBackdropTarget()) {
-            if (!FtbqLangCompat.prepareReplacement()) {
+            if (FtbqLangCompat.prepareReplacement()) {
+                Mixins.registerErrorHandlerClass(
+                        "br.kaister.kaisterstweaksandfixesreforged.mixin.FtbqLangMixinErrorHandler"
+                );
+            } else {
                 System.getLogger("KTFR").log(
                         System.Logger.Level.WARNING,
                         "Could not safely enable the FTBQLang compatibility patch; leaving its mixin configuration untouched."
