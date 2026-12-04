@@ -13,7 +13,7 @@ public final class WingsEpicFightMotionHandler {
     }
 
     public static void onUpdatePlayerMotion(UpdatePlayerMotionEvent.BaseLayer event) {
-        if (!ModList.get().isLoaded("wings") || !event.getPlayerPatch().isEpicFightMode()) {
+        if (event.inaction() || !ModList.get().isLoaded("wings") || !event.getPlayerPatch().isEpicFightMode()) {
             return;
         }
 
