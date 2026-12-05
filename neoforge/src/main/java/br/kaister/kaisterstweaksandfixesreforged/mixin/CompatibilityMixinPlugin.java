@@ -53,7 +53,7 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
         }
 
         if (mixinClassName.contains(".epicfight.")) {
-            return isModLoaded("epicfight");
+            return isModLoaded("epicfight") && isModLoaded("epic_fight_avalon");
         }
 
         if (mixinClassName.contains(".clienttweaks.")) {
