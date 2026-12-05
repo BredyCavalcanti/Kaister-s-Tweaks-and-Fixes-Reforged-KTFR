@@ -20,6 +20,14 @@ Everything here is deliberately outside `src/main` and `neoforge/src/main`, so G
 - Archive: `wings-epicfight-forge-1.20.1/`
 - Preserved: animation registration, bootstrap, motion handler, living motions, player patch mixin, compatibility plugin and mixin configuration snapshots, animation assets, and the upstream MIT license notice.
 
+## Reliquified + Relics — NeoForge 1.21.1
+
+- Original branch: `compat/reliquified-relics-0.12.13`
+- Snapshot commit: `286e3983d4e6987be72b6b9d4d11e0f587c1d3c2`
+- Status: not implemented. The branch only prepared a compile-only dependency on the current Relics API; no compatibility bridge or runtime fix was written or validated.
+- Draft PR: [#3](https://github.com/BredyCavalcanti/Kaister-s-Tweaks-and-Fixes-Reforged-KTFR/pull/3)
+- This record preserves the investigation reference; the original branch remains available.
+
 ## Resuming work
 
-Do not copy these files back into a Gradle source set as-is. Revisit the implementation, restore only the required pieces, then compile and test in-game before enabling either integration in a release.
+Do not copy these files back into a Gradle source set as-is. Revisit each implementation, restore only the required pieces, then compile and test in-game before enabling any integration in a release.
