@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "br.kaister.kaisterstweaksandfixesreforged.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "kaisterstweaksandfixesreforged.refmap.json",
+  "plugin": "br.kaister.kaisterstweaksandfixesreforged.mixin.CompatibilityMixinPlugin",
+  "mixins": [
+    "simplybows.BowUserMixin",
+    "simplybows.HelperMethodsMixin",
+    "simplybows.HomingArrowEffectMixin",
+    "simplybows.SimplyBowItemMixin",
+    "storagenetwork.ContainerNetworkMixin",
+    "curios.DynamicStackHandlerMixin",
+    "torchmaster.FenceBlockFeralFlareLanternMixin",
+    "torchmaster.WallBlockFeralFlareLanternMixin",
+    "wings.epicfight.PlayerPatchMixin"
+  ],
+  "client": [
+    "simplybows.HomingArrowEntityRendererMixin",
+    "clienttweaks.ClientTweaksConfigMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
