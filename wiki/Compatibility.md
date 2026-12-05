@@ -1,12 +1,19 @@
 # Compatibility
 
-This page lists the targeted fixes and optional integrations currently implemented in KTFR.
+This page lists the targeted fixes and compatibility integrations currently implemented in KTFR.
+
+## Integration behavior
+
+**Every KTFR compatibility integration is optional.** KTFR does not require the target mods listed on this page as global dependencies. Each integration is gated by the presence of its target mod or mods and is applied only when all required target mods for that specific fix are installed.
+
+For combinations, this means every listed mod must be present for that particular integration to activate (for example, Legendary Tooltips + Relics, Client Tweaks + Balm, or Nightfall + Epic Fight). If a target mod is absent, its integration remains inactive. Only the Minecraft loader and the supported Minecraft version are required to run KTFR.
+
+The Forge and NeoForge implementations use separate mixin configurations and loader checks. The compatibility matrix below identifies which game line each fix applies to.
 
 ## Status legend
 
 - **In-game tested** — the behavior has been reproduced and confirmed in Minecraft.
 - **Implemented** — a targeted patch is present in the source; in-game confirmation is not recorded here.
-- **Optional integration** — the target mod is not a required dependency of KTFR; its patch activates only when that mod is installed.
 
 A successful CI build verifies compilation and archive structure only. It does not automatically promote an entry to **In-game tested**.
 
@@ -31,11 +38,11 @@ The project is built as one multiloader universal JAR. Forge and NeoForge implem
 | Simply Bows — multi-projectile bows | 1.21.1 NeoForge | Applies Endless Quiver's infinite-ammunition behavior to custom ammunition checks, including the Ice Bow's multi-arrow path. | Implemented |
 | Simple Storage Network | 1.20.1 Forge; 1.21.1 NeoForge | Fixes shift-crafting with stackable ingredients and crafting remainders. Only the required ingredient amount is consumed; unused ingredients remain in the grid and container items are returned to the player or dropped if the inventory is full. | Implemented |
 | Curios | 1.20.1 Forge; 1.21.1 NeoForge | Guards `DynamicStackHandler` against invalid or stale slot indices when reading or writing previous slot contents. | Implemented |
-| Legendary Tooltips + Relics | 1.21.1 NeoForge | Prevents a client tooltip crash caused by Legendary Tooltips referencing a Relics API package removed in the 1.21 line. The affected optional Relics tooltip decoration hook is safely disabled. | Implemented |
+| Legendary Tooltips + Relics | 1.21.1 NeoForge | Prevents a client tooltip crash caused by Legendary Tooltips referencing a Relics API package removed in the 1.21 line. The affected Relics tooltip decoration hook is safely disabled. | Implemented |
 | Torchmaster | 1.21.1 NeoForge | Allows vanilla walls and fences to connect to a wall-mounted Feral Flare Lantern when its facing is directed toward them. | **In-game tested** |
 | Client Tweaks + Balm | 1.21.1 NeoForge | Prevents an initialization-time null configuration access by supplying Client Tweaks' declared defaults until Balm has an active config. | Implemented |
 | GTBC SpellLib | 1.21.1 NeoForge | Makes the summon-health helper safe to call more than once by ignoring an already-present identical attribute modifier. | Implemented |
-| Epic Fight: Avalon | 1.21.1 NeoForge | Supplies the legacy `yesman.epicfight.api.client.neoevent.PrepareModelEvent` type expected by Avalon 21.12.6.2 and forwards it to Epic Fight's current prepare-model hook. | Implemented |
+| Epic Fight + Epic Fight: Avalon | 1.21.1 NeoForge | Supplies the legacy `yesman.epicfight.api.client.neoevent.PrepareModelEvent` type expected by Avalon 21.12.6.2 and forwards it to Epic Fight's current prepare-model hook. | Implemented |
 | Nightfall + Epic Fight — Yamato Dodge | 1.21.1 NeoForge | Provides Yamato Dodge with a dedicated registered integer jump counter, redirecting its access away from the problematic Epic Fight jump-count holder. | Implemented |
 | Spore:SRP! — enchantment lookup | 1.21.1 NeoForge | Replaces Spore:SRP!'s obsolete static enchantment-registry lookup with the stack's data-driven enchantment component. | **In-game tested** |
 | Spore:SRP! — environment config | 1.21.1 NeoForge | Safely returns declared config defaults when client environment handlers read config values before NeoForge finishes loading them. | **In-game tested** |
@@ -71,15 +78,17 @@ The patch guards the previous-stack accessors in Curios' `DynamicStackHandler`. 
 
 ### Legendary Tooltips + Relics
 
-On NeoForge 1.21.1, the optional Relics tooltip hook in the affected Legendary Tooltips integration refers to an outdated Relics API package. KTFR replaces that hook with a safe fallback to prevent the crash. This means that this specific Relics tooltip decoration is disabled while the patch is active.
+On NeoForge 1.21.1, the Relics tooltip hook in the affected Legendary Tooltips integration refers to an outdated Relics API package. KTFR replaces that hook with a safe fallback to prevent the crash. This means that this specific Relics tooltip decoration is disabled while the patch is active.
 
 ### GTBC SpellLib
 
 The summon-health helper can attempt to add an attribute modifier that is already present. KTFR checks for the modifier first and only adds it when missing.
 
-### Epic Fight: Avalon
+### Epic Fight + Epic Fight: Avalon
 
 Avalon 21.12.6.2 was compiled against the older `yesman.epicfight.api.client.neoevent.PrepareModelEvent` package. KTFR supplies a compatibility class at that legacy name and forwards event data to Epic Fight's current `PREPARE_MODEL_TO_RENDER` hook. This is a compatibility bridge, not a bundled copy of Avalon or Epic Fight.
+
+The compatibility mixins activate only when **both Epic Fight and Epic Fight: Avalon** are installed.
 
 ### Nightfall + Epic Fight — Yamato Dodge
 
@@ -106,8 +115,6 @@ Nightfall's own metadata declares these requirements for the 3.4.0 build:
 | VIX | 1.0.9 or newer |
 | AAA Particles | Optional, 2.2 or newer |
 
-The Nightfall patch is optional: KTFR does not require Nightfall or Epic Fight to launch.
-
 ### Spore:SRP!
 
 KTFR includes two separate Spore:SRP! fixes for NeoForge 1.21.1:
@@ -125,7 +132,7 @@ Spore 2.2.0j can initialize its menu music player before the `spore:once_here` s
 
 ### Torchmaster
 
-KTFR allows vanilla walls and fences to visually connect to Torchmaster's wall-mounted Feral Flare Lantern when the lantern faces toward the connecting block. The fix is optional and only applies when Torchmaster is installed.
+KTFR allows vanilla walls and fences to visually connect to Torchmaster's wall-mounted Feral Flare Lantern when the lantern faces toward the connecting block.
 
 **Target:** Torchmaster on Minecraft 1.21.1 / NeoForge. In-game tested.
 
@@ -146,10 +153,6 @@ KTFR injects at the start of `PotionMix.isInput` and returns `false` when the st
 ## Frozen / excluded work
 
 The experimental Spore:SRP! + Torchmaster spawn-prevention integration is intentionally excluded from the active mixin configuration and release builds. It has not been verified in-game and remains preserved under `dev-archive/unfinished/spore-torchmaster-spawn-compat/`. This is separate from the tested Torchmaster Feral Flare Lantern connection fix listed above.
-
-## Optional integrations and dependencies
-
-KTFR's compatibility mixins are gated by the presence of their target mods. The target mods listed above are not global hard dependencies of KTFR. The Minecraft loader itself remains required.
 
 ## Version scope
 
