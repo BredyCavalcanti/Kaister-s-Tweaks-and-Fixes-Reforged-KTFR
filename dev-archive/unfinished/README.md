@@ -28,6 +28,15 @@ Everything here is deliberately outside `src/main` and `neoforge/src/main`, so G
 - Draft PR: [#3](https://github.com/BredyCavalcanti/Kaister-s-Tweaks-and-Fixes-Reforged-KTFR/pull/3)
 - This record preserves the investigation reference; the original branch remains available.
 
+## Spore:SRP! + Torchmaster spawn compatibility — NeoForge 1.21.1
+
+- Original branches: `fix/sporesrp-megatorch-spawn-check` and `fix/sporesrp-megatorch-spawn-check-clean`
+- Implementation commit: `e035ff945007ae6a9fa6ba9ba844de591e55f5c5`
+- Status: implemented but not tested in-game. Frozen and excluded from the active source set and release JARs until validated.
+- Purpose: makes Spore:SRP! natural spawn-placement approvals respect Torchmaster's configured entity filter and blocking-light radius.
+- Archive: `spore-torchmaster-spawn-compat/`
+- The mixin was removed from the active `main` source/configuration previously; this archive preserves the untested implementation only.
+
 ## Resuming work
 
 Do not copy these files back into a Gradle source set as-is. Revisit each implementation, restore only the required pieces, then compile and test in-game before enabling any integration in a release.
