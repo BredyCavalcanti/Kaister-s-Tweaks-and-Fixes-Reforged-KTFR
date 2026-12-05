@@ -5,12 +5,30 @@ on:
     branches:
       - "**"
     paths-ignore:
-      - "logs/**"
+      # Documentation and project notes
       - "wiki/**"
+      - "docs/**"
+      - "changelogs/**"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "LICENSE"
+      # Logs, archived experiments, and reference snapshots
+      - "logs/**"
+      - "dev-archive/**"
+      - "revision/**"
   pull_request:
     paths-ignore:
-      - "logs/**"
+      # Documentation and project notes
       - "wiki/**"
+      - "docs/**"
+      - "changelogs/**"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "LICENSE"
+      # Logs, archived experiments, and reference snapshots
+      - "logs/**"
+      - "dev-archive/**"
+      - "revision/**"
   workflow_dispatch:
 
 permissions:
