@@ -1,6 +1,6 @@
 package br.kaister.kaisterstweaksandfixesreforged.sorach;
 
-import br.kaister.kaisterstweaksandfixesreforged.sorach.SorachTranslationState;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
@@ -19,10 +19,9 @@ public final class NeoForgeSorachClientCommands {
                 .then(literal("translate")
                         .then(literal("toggle").executes(context -> {
                             boolean enabled = SorachTranslationState.toggle();
-                            context.getSource().sendSuccess(
-                                    () -> Component.literal("Sorach translation " + (enabled ? "enabled" : "disabled") + "."),
-                                    false
-                            );
+                            Minecraft.getInstance().gui.getChat().addMessage(Component.literal(
+                                    "Sorach translation " + (enabled ? "enabled" : "disabled") + "."
+                            ));
                             return 1;
                         }))));
     }
