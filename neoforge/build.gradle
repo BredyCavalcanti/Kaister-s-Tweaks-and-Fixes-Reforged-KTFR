@@ -23,6 +23,8 @@ repositories {
 }
 
 dependencies {
+    // Shared client-local utilities and translation state are compiled by the Forge/root source set.
+    compileOnly project(':')
     compileOnly 'org.spongepowered:mixin:0.8.7'
     annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
     // Compile against the exact Epic Fight API used by the Avalon compatibility bridge.
