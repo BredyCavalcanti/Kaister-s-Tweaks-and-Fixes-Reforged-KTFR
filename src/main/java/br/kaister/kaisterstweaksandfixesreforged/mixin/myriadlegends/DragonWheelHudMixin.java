@@ -4,6 +4,7 @@ import br.kaister.kaisterstweaksandfixesreforged.sorach.SorachTranslationState;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(targets = "com.example.mymod.dragontongue.client.DragonWheelHud")
@@ -16,7 +17,7 @@ public abstract class DragonWheelHudMixin {
             ),
             require = 0
     )
-    private static String ktfr$translateSorachWord(Object word) {
+    private static String ktfr$translateSorachWord(@Coerce Object word) {
         String original;
         String id;
         try {
