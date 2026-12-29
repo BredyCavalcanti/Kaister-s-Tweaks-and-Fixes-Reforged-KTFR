@@ -56,6 +56,10 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
             return isModLoaded("gtbcs_spell_lib");
         }
 
+        if (mixinClassName.contains(".myriadlegends.")) {
+            return isModLoaded("fantasyweapons") && isModLoaded("equipmentcompare");
+        }
+
         return true;
     }
 

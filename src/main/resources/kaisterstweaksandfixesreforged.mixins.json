@@ -14,7 +14,8 @@
     "curios.DynamicStackHandlerMixin"
   ],
   "client": [
-    "simplybows.HomingArrowEntityRendererMixin"
+    "simplybows.HomingArrowEntityRendererMixin",
+    "myriadlegends.TooltipFramesMixin"
   ],
   "injectors": {
     "defaultRequire": 1
