@@ -7,12 +7,13 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Prevents Myriad Legends' decorative tooltip frame from opening a second
- * BufferBuilder while Equipment Compare is rendering its nested comparison
+ * Prevents Myriad Legends' TooltipFrames.drawDecor from starting a nested
+ * tooltip background buffer while Equipment Compare renders its comparison
  * tooltip through Iceberg.
  *
- * The comparison tooltip itself remains enabled; only its extra frame is
- * omitted. Ordinary Myriad Legends tooltips are untouched.
+ * The target class name is taken from the Myriad Legends stack trace. The
+ * comparison tooltip remains enabled; only its decorative frame is skipped.
+ * Ordinary Myriad Legends tooltips are untouched.
  */
 @Pseudo
 @Mixin(targets = "com.example.mymod.client.tooltipframe.TooltipFrames", remap = false)
